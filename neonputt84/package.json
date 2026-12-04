@@ -1,0 +1,11 @@
+{
+  "name": "neonputt84",
+  "version": "1.0.0",
+  "description": "NEONPUTT '84 — 2-Player 1984 Synthwave 3D Mini Golf",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/physics_courses.test.mjs && node tests/integration.test.mjs"
+  }
+}

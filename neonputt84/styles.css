@@ -1,0 +1,796 @@
+/* ==========================================================================
+   NEONPUTT '84 — 1984 Synthwave Arcade UI & HUD Stylesheet
+   Zero external font/asset requests — crisp offline-first chrome & laser UI
+   ========================================================================== */
+
+:root {
+  --np-pink: #ff2d95;
+  --np-pink-soft: rgba(255, 45, 149, 0.32);
+  --np-cyan: #00f3ff;
+  --np-cyan-soft: rgba(0, 243, 255, 0.32);
+  --np-purple: #b026ff;
+  --np-purple-soft: rgba(176, 38, 255, 0.35);
+  --np-orange: #ff6b35;
+  --np-yellow: #ffe600;
+  --np-green: #2bff88;
+  --np-navy: #070618;
+  --np-panel: rgba(10, 8, 32, 0.82);
+  --np-panel-strong: rgba(8, 6, 26, 0.92);
+  --np-white: #f7f9ff;
+  --np-muted: #a6b1d8;
+
+  --np-font-display: 'Orbitron', 'Eurostile', 'Bank Gothic', 'Bahnschrift', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --np-font-mono: 'Press Start 2P', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 65%, #1d093b 0%, #08061a 70%, #04030d 100%);
+  color: var(--np-white);
+  font-family: var(--np-font-display);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.np-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#neonputt-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+  font-family: var(--np-font-display);
+}
+
+/* Subtle arcade cabinet corner bezel glow */
+#neonputt-hud::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 65px rgba(8, 4, 24, 0.65);
+}
+
+/* ── Typography & Chrome Effects ─────────────────────────────────────────── */
+
+.np-chrome-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.22em;
+  margin: 0;
+  font-family: var(--np-font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  letter-spacing: 0.09em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  filter: drop-shadow(0 0 18px rgba(255, 45, 149, 0.55))
+          drop-shadow(0 6px 24px rgba(0, 243, 255, 0.35));
+}
+
+.np-chrome-word {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #aeeeff 24%,
+    #00f3ff 46%,
+    #1c0d3d 50%,
+    #ff2d95 56%,
+    #ff944d 82%,
+    #fff6b3 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
+}
+
+.np-laser-year {
+  color: var(--np-pink);
+  font-style: italic;
+  font-weight: 900;
+  text-shadow:
+    0 0 8px var(--np-pink),
+    0 0 22px var(--np-pink),
+    0 0 44px var(--np-purple);
+  transform: skewX(-8deg);
+}
+
+.np-subtitle {
+  margin-top: 6px;
+  font-family: var(--np-font-mono);
+  font-size: clamp(0.68rem, 1.3vw, 0.88rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--np-cyan);
+  text-shadow: 0 0 10px var(--np-cyan), 0 0 24px rgba(0, 243, 255, 0.45);
+  text-align: center;
+}
+
+/* ── Glassmorphic Synthwave Panels & Buttons ─────────────────────────────── */
+
+.np-screen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, rgba(22, 10, 52, 0.42) 0%, rgba(6, 5, 20, 0.78) 100%);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+  overflow-y: auto;
+}
+
+.np-card {
+  width: min(760px, 95vw);
+  background: linear-gradient(165deg, rgba(16, 12, 48, 0.88) 0%, rgba(8, 6, 26, 0.93) 100%);
+  border: 1.5px solid rgba(0, 243, 255, 0.55);
+  border-radius: 14px;
+  padding: clamp(18px, 2.8vw, 30px);
+  box-shadow:
+    0 0 28px rgba(0, 243, 255, 0.2),
+    0 0 60px rgba(255, 45, 149, 0.16),
+    inset 0 0 24px rgba(176, 38, 255, 0.16);
+  position: relative;
+}
+
+.np-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--np-pink), var(--np-cyan), transparent);
+}
+
+.np-section-label {
+  font-family: var(--np-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--np-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.np-mode-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.np-mode-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(14, 12, 42, 0.75);
+  border: 2px solid rgba(166, 177, 216, 0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  text-align: left;
+  color: var(--np-white);
+  font-family: var(--np-font-display);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.np-mode-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--np-cyan);
+}
+
+.np-mode-btn.is-active-2p {
+  border-color: var(--np-pink);
+  background: linear-gradient(135deg, rgba(255, 45, 149, 0.22) 0%, rgba(0, 243, 255, 0.16) 100%);
+  box-shadow: 0 0 20px rgba(255, 45, 149, 0.45), inset 0 0 14px rgba(0, 243, 255, 0.2);
+}
+
+.np-mode-btn.is-active-1p {
+  border-color: var(--np-cyan);
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.22) 0%, rgba(176, 38, 255, 0.16) 100%);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.45), inset 0 0 14px rgba(0, 243, 255, 0.2);
+}
+
+.np-mode-badge {
+  display: inline-block;
+  font-family: var(--np-font-mono);
+  font-size: 0.62rem;
+  padding: 2px 7px;
+  border-radius: 99px;
+  letter-spacing: 0.12em;
+  margin-bottom: 5px;
+  background: rgba(255, 45, 149, 0.28);
+  border: 1px solid var(--np-pink);
+  color: #ffd5eb;
+}
+
+.np-mode-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.np-mode-desc {
+  font-size: 0.74rem;
+  color: var(--np-muted);
+  margin-top: 3px;
+}
+
+/* Player name inputs */
+.np-players-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.np-player-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(6, 5, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.np-player-box.p1 {
+  border-color: rgba(255, 45, 149, 0.65);
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.2);
+}
+
+.np-player-box.p2 {
+  border-color: rgba(0, 243, 255, 0.65);
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
+}
+
+.np-player-box.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.np-ball-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.np-ball-dot.p1 {
+  background: radial-gradient(circle at 35% 35%, #ffffff, var(--np-pink));
+  box-shadow: 0 0 10px var(--np-pink);
+}
+
+.np-ball-dot.p2 {
+  background: radial-gradient(circle at 35% 35%, #ffffff, var(--np-cyan));
+  box-shadow: 0 0 10px var(--np-cyan);
+}
+
+.np-name-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--np-white);
+  font-family: var(--np-font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+
+/* 8-Course selector grid */
+.np-course-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.np-course-pill {
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(12, 10, 36, 0.85);
+  border: 1px solid rgba(176, 38, 255, 0.42);
+  border-radius: 8px;
+  padding: 7px 9px;
+  text-align: left;
+  color: var(--np-white);
+  font-family: var(--np-font-display);
+  transition: all 0.15s ease;
+}
+
+.np-course-pill:hover {
+  border-color: var(--np-cyan);
+  background: rgba(0, 243, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.np-course-pill.is-selected {
+  border-color: var(--np-cyan);
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.24), rgba(255, 45, 149, 0.2));
+  box-shadow: 0 0 14px rgba(0, 243, 255, 0.42);
+}
+
+.np-course-pill-num {
+  font-family: var(--np-font-mono);
+  font-size: 0.62rem;
+  color: var(--np-cyan);
+  display: flex;
+  justify-content: space-between;
+}
+
+.np-course-pill-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Primary & Secondary Arcade Buttons */
+.np-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.np-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: var(--np-font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 2px solid var(--np-cyan);
+  background: rgba(0, 243, 255, 0.12);
+  color: var(--np-white);
+  text-shadow: 0 0 10px var(--np-cyan);
+  box-shadow: 0 0 16px rgba(0, 243, 255, 0.3);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.np-btn:hover {
+  transform: translateY(-2px) scale(1.01);
+  background: rgba(0, 243, 255, 0.26);
+  box-shadow: 0 0 26px rgba(0, 243, 255, 0.65);
+}
+
+.np-btn:active {
+  transform: translateY(0);
+}
+
+.np-btn-primary {
+  border-color: var(--np-pink);
+  background: linear-gradient(90deg, rgba(255, 45, 149, 0.36), rgba(176, 38, 255, 0.36), rgba(0, 243, 255, 0.3));
+  text-shadow: 0 0 12px var(--np-pink);
+  box-shadow: 0 0 22px rgba(255, 45, 149, 0.5), 0 0 42px rgba(0, 243, 255, 0.22);
+  font-size: 1.12rem;
+  padding: 14px 36px;
+  animation: npPulseGlow 2.2s infinite ease-in-out;
+}
+
+.np-btn-primary:hover {
+  background: linear-gradient(90deg, rgba(255, 45, 149, 0.58), rgba(176, 38, 255, 0.5), rgba(0, 243, 255, 0.48));
+  box-shadow: 0 0 32px rgba(255, 45, 149, 0.8), 0 0 54px rgba(0, 243, 255, 0.45);
+}
+
+.np-btn-sm {
+  font-size: 0.74rem;
+  padding: 7px 12px;
+  letter-spacing: 0.1em;
+  border-width: 1.5px;
+}
+
+/* ── Live In-Game Top HUD ────────────────────────────────────────────────── */
+
+.np-hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 20px;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.np-hud-hole-panel {
+  background: var(--np-panel);
+  border: 1.5px solid rgba(0, 243, 255, 0.55);
+  border-radius: 10px;
+  padding: 10px 16px;
+  box-shadow: 0 0 18px rgba(0, 243, 255, 0.22);
+  backdrop-filter: blur(6px);
+  min-width: 230px;
+}
+
+.np-hole-kicker {
+  font-family: var(--np-font-mono);
+  font-size: 0.68rem;
+  color: var(--np-cyan);
+  letter-spacing: 0.16em;
+  text-shadow: 0 0 8px var(--np-cyan);
+}
+
+.np-hole-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin: 2px 0 6px;
+  color: var(--np-white);
+}
+
+.np-stroke-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--np-font-mono);
+  font-size: 0.76rem;
+}
+
+.np-stroke-pill {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Center Active Turn Banner */
+.np-turn-banner {
+  background: var(--np-panel-strong);
+  border: 2px solid var(--np-pink);
+  border-radius: 999px;
+  padding: 8px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 0 22px rgba(255, 45, 149, 0.45);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.np-turn-banner.is-p2 {
+  border-color: var(--np-cyan);
+  box-shadow: 0 0 22px rgba(0, 243, 255, 0.45);
+}
+
+.np-turn-text {
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Right Scoreboard & Quick Action Pills */
+.np-hud-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.np-score-box {
+  background: var(--np-panel);
+  border: 1.5px solid rgba(176, 38, 255, 0.65);
+  border-radius: 10px;
+  padding: 9px 14px;
+  min-width: 215px;
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+.np-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.np-score-row.is-turn {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.np-quick-bar {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.np-icon-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(10, 8, 32, 0.84);
+  border: 1px solid rgba(0, 243, 255, 0.45);
+  color: var(--np-white);
+  font-family: var(--np-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  padding: 6px 9px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.np-icon-btn:hover {
+  border-color: var(--np-pink);
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.45);
+}
+
+.np-icon-btn.is-off {
+  opacity: 0.52;
+  border-color: rgba(166, 177, 216, 0.3);
+}
+
+/* ── Animated Power Meter with Sweet-Spot Zones ──────────────────────────── */
+
+.np-power-wrap {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.np-power-track {
+  position: relative;
+  width: 32px;
+  height: 240px;
+  background: rgba(8, 6, 26, 0.88);
+  border: 2px solid var(--np-pink);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 22px rgba(255, 45, 149, 0.45), inset 0 0 12px rgba(0, 0, 0, 0.8);
+}
+
+.np-power-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: linear-gradient(
+    0deg,
+    #00f3ff 0%,
+    #2bff88 45%,
+    #ffe600 74%,
+    #ff2d95 92%,
+    #ffffff 100%
+  );
+  box-shadow: 0 0 18px var(--np-cyan);
+  transition: height 0.02s linear;
+}
+
+.np-power-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.45);
+  z-index: 2;
+}
+
+.np-power-zone.z25 { bottom: 25%; }
+.np-power-zone.z50 { bottom: 50%; background: rgba(0, 243, 255, 0.85); height: 2.5px; }
+.np-power-zone.z75 { bottom: 75%; background: rgba(255, 230, 0, 0.85); height: 2.5px; }
+
+.np-power-pct {
+  font-family: var(--np-font-mono);
+  font-size: 0.72rem;
+  color: var(--np-white);
+  text-shadow: 0 0 8px var(--np-pink);
+}
+
+/* ── Course Intro Flyover Card & Center Callouts ─────────────────────────── */
+
+.np-center-banner {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  padding: 20px 38px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(10, 8, 34, 0.86), rgba(8, 5, 24, 0.92));
+  border: 2px solid var(--np-cyan);
+  box-shadow: 0 0 35px rgba(0, 243, 255, 0.35), 0 0 60px rgba(255, 45, 149, 0.24);
+  animation: npBannerIn 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* ── Controls Legend Bar (Bottom) ────────────────────────────────────────── */
+
+.np-controls-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(8, 6, 26, 0.76);
+  border: 1px solid rgba(176, 38, 255, 0.45);
+  backdrop-filter: blur(5px);
+  font-size: 0.68rem;
+  color: var(--np-muted);
+  white-space: nowrap;
+  max-width: 96vw;
+  overflow: hidden;
+}
+
+.np-key {
+  display: inline-block;
+  font-family: var(--np-font-mono);
+  font-size: 0.6rem;
+  color: var(--np-cyan);
+  border: 1px solid rgba(0, 243, 255, 0.5);
+  background: rgba(0, 243, 255, 0.1);
+  border-radius: 4px;
+  padding: 2px 5px;
+  margin-right: 4px;
+}
+
+/* ── 8-Hole Scorecard Table ──────────────────────────────────────────────── */
+
+.np-scorecard-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+}
+
+.np-scorecard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--np-font-mono);
+  font-size: 0.76rem;
+}
+
+.np-scorecard-table th,
+.np-scorecard-table td {
+  padding: 9px 10px;
+  text-align: center;
+  border-bottom: 1px solid rgba(176, 38, 255, 0.3);
+}
+
+.np-scorecard-table th {
+  color: var(--np-cyan);
+  font-size: 0.68rem;
+  background: rgba(0, 243, 255, 0.07);
+}
+
+.np-scorecard-table td:first-child,
+.np-scorecard-table th:first-child {
+  text-align: left;
+  padding-left: 12px;
+}
+
+.np-score-under { color: var(--np-green); text-shadow: 0 0 8px rgba(43, 255, 136, 0.5); }
+.np-score-par   { color: var(--np-cyan); }
+.np-score-over  { color: var(--np-orange); }
+
+/* ── Victory Podium Screen ───────────────────────────────────────────────── */
+
+.np-podium-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  margin: 22px 0;
+  width: 100%;
+}
+
+.np-podium-col {
+  flex: 1;
+  max-width: 250px;
+  border-radius: 12px 12px 6px 6px;
+  padding: 18px 16px;
+  text-align: center;
+  background: rgba(14, 10, 40, 0.88);
+  border: 2px solid var(--np-cyan);
+}
+
+.np-podium-col.is-winner {
+  transform: translateY(-10px);
+  border-color: var(--np-yellow);
+  box-shadow: 0 0 32px rgba(255, 230, 0, 0.42), 0 0 54px rgba(255, 45, 149, 0.35);
+}
+
+/* ── Sliders in Pause Menu ───────────────────────────────────────────────── */
+
+.np-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+  font-family: var(--np-font-mono);
+  font-size: 0.68rem;
+  color: var(--np-muted);
+}
+
+.np-slider-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--np-cyan);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.np-noscript {
+  padding: 40px;
+  text-align: center;
+  color: var(--np-pink);
+  font-family: monospace;
+}
+
+@keyframes npPulseGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+
+@keyframes npBannerIn {
+  from { opacity: 0; transform: translate(-50%, -44%) scale(0.92); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (max-width: 720px) {
+  .np-mode-grid,
+  .np-players-row {
+    grid-template-columns: 1fr;
+  }
+  .np-course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .np-controls-bar {
+    display: none;
+  }
+}

@@ -21,25 +21,25 @@ int main() {
                 printf("Phuong trinh vo nghiem.\n");
             }
         } else {
-            int x = -c / b;
-            printf("Phuong trinh co 1 nghiem duy nhat: x = %.2d\n", x);
+            double x = -static_cast<double>(c) / b;
+            printf("Phuong trinh co 1 nghiem duy nhat: x = %.2f\n", x);
         }
     } 
     // Trường hợp a != 0 (phương trình bậc 2 thực sự)
     else {
-        int delta = b * b - 4 * a * c;
+        double delta = static_cast<double>(b) * b - 4.0 * a * c;
         
         if (delta < 0) {
             printf("Phuong trinh vo nghiem.\n");
         } else if (delta == 0) {
-            int x = -b / (2 * a);
-            printf("Phuong trinh co nghiem kep: x1 = x2 = %d\n", x);
+            double x = -b / (2.0 * a);
+            printf("Phuong trinh co nghiem kep: x1 = x2 = %.2f\n", x);
         } else {
-            int x1 = (-b + sqrt(delta)) / (2 * a);
-            int x2 = (-b - sqrt(delta)) / (2 * a);
+            double x1 = (-b + sqrt(delta)) / (2.0 * a);
+            double x2 = (-b - sqrt(delta)) / (2.0 * a);
             printf("Phuong trinh co 2 nghiem phan biet:\n");
-            printf("x1 = %.2d\n", x1);
-            printf("x2 = %.2d\n", x2);
+            printf("x1 = %.2f\n", x1);
+            printf("x2 = %.2f\n", x2);
         }
     }
     
